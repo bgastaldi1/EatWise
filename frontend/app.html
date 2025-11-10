@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EatWise - App</title>
+  <!-- Estilos generales -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Cabecera -->
+  <header>
+    <img src="img/logo_blanco.png" class="logo-header" alt="EatWise">
+    <h1>EatWise</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="registro.html">Cambiar usuario</a>
+      <a href="app.html" class="active">App</a>
+      <a href="premium.html">Premium</a>
+      <a href="consejos.html">Sobre nosotros</a>
+    </nav>
+  </header>
+
+  <!-- Contenedor principal controlado por Vue -->
+  <main id="appApp" v-cloak>
+    <!-- Datos del usuario -->
+    <section class="card">
+      <h2 v-if="user">Hola, {{ user.nombre }}</h2>
+      <p v-if="user">{{ detalles }}</p>
+    </section>
+
+    <!-- Búsqueda del alimento -->
+    <section class="card">
+      <h2>¿Qué alimento querés analizar hoy?</h2>
+      <input v-model="alimento" placeholder="Ej: manzana">
+      <input v-model.number="cantidad" type="number" placeholder="¿Según cuántos gramos?">
+      <button @click="analizar">Analizar</button>
+
+      <div v-if="resultado" v-html="resultado" class="result" style="margin-top:10px;"></div>
+      <p v-if="feedback" style="margin-top:10px; font-weight:bold;">{{ feedback }}</p>
+    </section>
+
+    <!-- Gráfico de macros -->
+    <section class="card" v-if="showGrafico">
+      <h2>Distribución de Macros</h2>
+      <canvas id="chartMacros"></canvas>
+    </section>
+
+    <!-- Panel Premium -->
+    <section class="card" v-if="panelPremium">
+      <h2> Tus métricas corporales</h2>
+      <p>Accedé a tu panel Premium para ver tus métricas personalizadas.</p>
+      <a href="premium.html"><button>Ir al panel Premium</button></a>
+    </section>
+
+    <!-- Invitación a actualizar plan -->
+    <section class="card" v-if="upgradeGratis">
+      <h2>¿Querés conocer tus métricas corporales?</h2>
+      <p>Con el plan Premium podés acceder a gráficos de macros y análisis corporal detallado.</p>
+      <a href="premium.html"><button>Acceder a mi panel Premium</button></a>
+    </section>
+  </main>
+
+  <footer>© 2025 EatWise</footer>
+
+  <!-- Librerías -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3"></script>
+  <script defer src="js/api.js"></script>
+  <!-- Lógica de la página con Vue -->
+  <script defer src="js/app.js"></script>
+</body>
+</html>

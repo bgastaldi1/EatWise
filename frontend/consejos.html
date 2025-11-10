@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Consejos Nutricionales - EatWise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Ajustes específicos para consejos.html, es la seccion acerca de EatWise, conservo este nombr eporque inicialmente ibamos a hacer la pagina de consejos*/
+    html, body {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px;
+    }
+
+    .card {
+      max-width: 600px;
+      margin: 25px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      padding: 24px;
+      text-align: left;
+    }
+
+    .social-card {
+      max-width: 600px;
+      margin: 25px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 15px;
+    }
+
+    .social-icons img {
+      width: 45px;
+      height: 42px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.15);
+    }
+
+    footer {
+      background: var(--verde);
+      color: white;
+      text-align: center;
+      padding: 16px 0;
+      margin-top: auto;
+    }
+
+    .resaltar {
+      font-weight:400;
+      color: var(--verde);
+      font-style: italic;
+    }
+
+    .card, .social-card {
+      width: 90%;
+      max-width: 650px;
+      margin: 25px auto;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="img/logo_blanco.png" class="logo-header" alt="EatWise">
+    <h1>EatWise</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="registro.html">Cambiar usuario</a>
+      <a href="app.html">App</a>
+      <a href="premium.html">Premium</a>
+      <a href="consejos.html" class="active">Sobre nosotros</a>
+    </nav>
+  </header>
+
+  <main>
+   <!-- Sección Acerca de Nosotros -->
+  <div class="card">
+  <h2>Acerca de Nosotros</h2>
+  <p>
+    En <span class="resaltar">EatWise</span> creemos que una buena alimentación 
+    empieza con <span class="resaltar">información clara</span> <br> y decisiones 
+    conscientes. <br> <br> Somos una empresa emergente ÚNICA en el mundo de la salud nutricional dedicada a unir 
+    <span class="resaltar">nutrición</span> y <span class="resaltar">tecnología</span> 
+    para ayudarte a conocer lo que comés, y lo que no deberías comer, para alcanzar tu bienestar de forma simple.
+  </p>
+</div>
+
+
+    <!-- Sección de redes sociales -->
+    <div class="social-card">
+      <h2>Seguinos en nuestras redes, ¡Unite a nuestra familia!</h2>
+      <p>Enterate de <span class="resaltar">nuevos consejos, recetas</span> y <span class="resaltar">actualizaciones</span> de EatWise.</p>
+
+      <div class="social-icons">
+        <a href="https://instagram.com" target="_blank" title="Instagram">
+          <img src="img/logo_instagram.png" alt="Instagram">
+        </a>
+        <a href="https://facebook.com" target="_blank" title="Facebook">
+          <img src="img/logo_facebook.png" alt="Facebook">
+        </a>
+        <a href="https://x.com" target="_blank" title="X (Twitter)">
+          <img src="img/logo_x.png" alt="X (Twitter)">
+        </a>
+        <a href="https://tiktok.com" target="_blank" title="TikTok">
+          <img src="img/logo_tiktok.png" alt="TikTok">
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 EatWise</footer>
+</body>
+</html>

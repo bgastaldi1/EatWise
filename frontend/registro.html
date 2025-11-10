@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EatWise - Registro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/vue@3"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/registro.js"></script>
+
+  <style>
+    /*Estilo especifico para el formulario de registro*/
+    /* Flecha sutil para ampliar sector de crear usuario */
+    .flecha {
+      width: 30px;
+      height: 30px;
+      display: block;
+      margin: 0 auto;
+      background: url('img/logo_flecha.png') center/contain no-repeat;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+
+    /* Contenedor donde está la flecha */
+    .card {
+      position: relative;
+    }
+
+    .flecha.abierta {
+      transform: rotate(180deg);
+    }
+
+    /* Animación de expansión */
+    .contenido {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease;
+    }
+
+    .contenido.mostrar {
+      max-height: 1200px; /* suficiente para el formulario */
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="img/logo_blanco.png" class="logo-header" alt="EatWise">
+    <h1>EatWise</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="registro.html" class="active">Crear cuenta</a>
+      <a href="app.html">App</a>
+      <a href="premium.html">Premium</a>
+      <a href="consejos.html">Sobre nosotros</a>
+    </nav>
+  </header>
+
+  <main id="registroApp">
+
+    <!-- Sección Crear usuario -->
+    <section class="card">
+      <h2>Crear usuario</h2>
+      <span class="flecha" :class="{ abierta: mostrarRegistro }" @click="toggleRegistro"></span>
+
+      <div class="contenido" :class="{ mostrar: mostrarRegistro }">
+        <label>Nombre de usuario</label>
+        <input v-model="usuario.usuario" placeholder="Elegí un nombre de usuario" required>
+
+        <label>Contraseña</label>
+        <div style="position:relative;">
+          <input :type="verPassword ? 'text' : 'password'" v-model="usuario.password" placeholder="Mínimo 6 caracteres" required>
+          <span style="position:absolute; right:10px; top:50%; transform:translateY(-50%); color:gray; cursor:pointer; font-size:14px;" 
+                @click="verPassword = !verPassword">
+            {{ verPassword ? 'Ocultar' : 'Ver' }}
+          </span>
+        </div>
+
+        <label>Nombre</label>
+        <input v-model="usuario.nombre" placeholder="Ingresá tu nombre completo" required>
+
+        <label>Objetivo</label>
+        <select v-model="usuario.objetivo" required>
+          <option value="" disabled selected>Seleccionar objetivo</option>
+          <option>Ganar masa</option>
+          <option>Bajar de peso</option>
+          <option>Salud general</option>
+        </select>
+
+        <label>Restricción alimentaria</label>
+        <select v-model="usuario.restricciones" required>
+          <option value="" disabled selected>Seleccionar restricción</option>
+          <option>Ninguna</option>
+          <option>Sin gluten</option>
+          <option>Sin lactosa</option>
+          <option>Vegano</option>
+        </select>
+
+        <label>Peso (kg)</label>
+        <input v-model="usuario.peso" type="number" placeholder="Ejemplo: 70" min="1" required>
+
+        <label>Altura (cm)</label>
+        <input v-model="usuario.altura" type="number" placeholder="Ejemplo: 175" min="1" required>
+
+        <label>Tipo de plan</label>
+        <select v-model="usuario.planpremium" required>
+          <option value="" disabled selected>Seleccionar plan</option>
+          <option>Premium</option>
+          <option>Gratis</option>
+        </select>
+
+        <button @click="registrar">Registrar</button>
+        <p v-if="mensaje" class="result">{{ mensaje }}</p>
+      </div>
+    </section>
+
+    <!-- Sección Iniciar sesión -->
+    <section class="card">
+      <h2>Iniciar sesión</h2>
+      <label>Usuario</label>
+      <input v-model="loginUsuario" placeholder="Ingresá tu usuario" required>
+
+      <label>Contraseña</label>
+      <div style="position:relative;">
+        <input :type="verPasswordLogin ? 'text' : 'password'" v-model="loginPassword" placeholder="Ingresá tu contraseña" required>
+        <span style="position:absolute; right:10px; top:50%; transform:translateY(-50%); color:gray; cursor:pointer; font-size:14px;" 
+              @click="verPasswordLogin = !verPasswordLogin"> <!--para la palabra ocultar o ver en la contraseña, nos parecio que quedaba bien-->
+          {{ verPasswordLogin ? 'Ocultar' : 'Ver' }}
+        </span>
+      </div>
+
+      <button @click="iniciarSesion">Iniciar sesión</button>
+      <p v-if="mensajeLogin" class="result">{{ mensajeLogin }}</p>
+    </section>
+  </main>
+
+  <footer>© 2025 EatWise</footer>
+</body>
+</html>

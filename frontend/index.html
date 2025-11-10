@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EatWise - Inicio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="index">
+
+  <!-- Header -->
+  <header>
+    <img src="img/logo_blanco.png" class="logo-header" alt="EatWise">
+    <h1>EatWise</h1>
+    <nav>
+      <a href="index.html" class="active">Inicio</a>
+      <a href="registro.html">Crear cuenta</a>
+      <a href="app.html">App</a>
+      <a href="premium.html">Premium</a>
+      <a href="consejos.html">Sobre nosotros</a>
+    </nav>
+  </header>
+
+  <!-- Hero principal -->
+  <main class="hero">
+
+    <!-- Panel izquierdo -->
+    <div class="side left">
+      <img src="img/gEatWise1.png" alt="">
+      <div class="fade"></div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="side right">
+      <img src="img/gEatWise5.png" alt="">
+      <div class="fade"></div>
+    </div>
+
+    <!-- Contenido central -->
+    <img src="img/logo_verde.png" class="logo-xl" alt="EatWise">
+    <h2 class="slogan">“Eat smart, EatWise”</h2>
+    <a href="registro.html">
+      <button class="btn-cta">Comenzar ahora</button>
+    </a>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>© 2025 EatWise</footer>
+
+  <!-- Script de rotación que logramos con ayuda de IA para lograr que las imagenes se vean dinamicamente como un sitio web profesional sin funciones muy raras y usando lo visto en vue -->
+  <script>
+    const leftImgs  = ["img/gEatWise1.png","img/gEatWise2.png","img/gEatWise3.png","img/gEatWise4.png"];
+    const rightImgs = ["img/gEatWise5.png","img/gEatWise6.png","img/gEatWise7.png","img/gEatWise1.png"];
+
+    const leftEl  = document.querySelector(".side.left img");
+    const rightEl = document.querySelector(".side.right img");
+
+    let idx = 0;
+
+    setInterval(() => {
+      leftEl.style.opacity = "0";
+      rightEl.style.opacity = "0";
+
+      setTimeout(() => {
+        idx = (idx + 1) % leftImgs.length;
+        leftEl.src  = leftImgs[idx];
+        rightEl.src = rightImgs[idx];
+        leftEl.style.opacity = "1";
+        rightEl.style.opacity = "1";
+      }, 700);
+    }, 8000);
+  </script>
+
+</body>
+</html>

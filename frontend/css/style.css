@@ -1,0 +1,331 @@
+/* Definimos paleta de colores de los htmls y todas las pags */
+:root {
+  --verde: #2E7D32;
+  --verde-suave: #E8F5E9;
+  --naranja: #FFA726;
+  --oscuro: #333;
+  --verde-claro: #8BC34A; 
+  --verde-moco: #9CCC65; 
+  --verde-suave-oscuro: #D0E8D4; 
+}
+
+/* Base */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--verde-suave-oscuro) 100%);
+  color: var(--oscuro);
+}
+
+body.index {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--verde-suave) 100%);
+}
+
+/* Header */
+header {
+  background: var(--verde);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo-header {
+  height: 70px;
+  width: auto;
+  margin-right: 12px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.logo-header:hover {
+  transform: scale(1.08);
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center; 
+}
+
+@keyframes fadeIn { /*funcion que nos permite una entrada dinamica a nuestro logo, el slogan y el boton comenzar*/
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Paneles laterales */
+.side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.7s ease;
+}
+
+/* Degradado interno */
+.side .fade {
+  position: absolute;
+  top: 0;
+  width: 35%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.side.left {
+  left: 0;
+}
+
+.side.left .fade {
+  right: 0;
+  background: linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0));
+}
+
+.side.right {
+  right: 0;
+}
+
+.side.right .fade {
+  left: 0;
+  background: linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0));
+}
+
+/* Contenido central */
+.hero .logo-xl,
+.hero .btn-cta,
+.hero .slogan {
+  position: relative;
+  z-index: 2;
+}
+
+.hero .btn-cta{
+  animation: fadeIn 1s ease forwards; /*para lograr este efecto de animacion al boton de comenzar ahora*/
+}
+
+.logo-xl {
+  width: 280px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.slogan {
+  font-style: italic;
+  font-size: 1.5rem;
+  color: rgba(46, 125, 50, 0.9);
+  margin-bottom: 28px;
+}
+
+/* Botones con degradado en TODAS las páginas, especificamente el degradado que quiero en el boton de index.html */
+button,
+.btn-cta {
+  background: linear-gradient(135deg, var(--verde), var(--verde-claro)); /*forma de lograr degradado en botones para que quede profesional*/
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+button:hover,
+.btn-cta:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: green;
+}
+
+/* Footer verde solo en index */
+body.index footer {
+  background: var(--verde);
+  color: white;
+}
+
+/* Compatibilidad */
+main {
+  padding: 30px 15px;
+}
+
+.card {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  padding: 24px;
+}
+
+h2 {
+  font-weight: 600;
+  color: var(--verde);
+  margin-bottom: 12px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.result {
+  margin-top: 16px;
+  background: #F9F9F9;
+  border: 1px solid #eee;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* Botones más chicos en las demás páginas, que el de index me quede mas grande y los demas no y demas con otro degradado a index*/
+body:not(.index) button { /*para lograr esto de que en todos menos index*/
+  padding: 10px 24px;
+  font-size: 1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--verde), var(--naranja));
+}
+
+/*  Ajustes visuales de contenedores en páginas internas  */
+.card {
+  max-width: 600px;
+  margin: 50px auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: 28px;
+}
+
+/* Espaciado entre inputs y botones */
+.card input,
+.card select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+/* Botón dentro de contenedor */
+.card button {
+  width: auto;
+  padding: 10px 28px;
+  margin-top: 18px;
+  font-size: 1rem;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+/* Resultado del análisis */
+.result {
+  margin-top: 20px;
+  background: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 14px;
+  color: #333;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Acento verde de títulos */
+h2 {
+  color: var(--verde);
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* Que el fondo degradado se aplique por completo a todos los html */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--verde-suave-oscuro) 100%);
+  background-attachment: fixed; /* Clave: asegura que el degradado cubra todo */
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  background: var(--verde);
+  color: white;
+  text-align: center;
+  padding: 18px 0;
+  margin-top: auto;
+}
+
+/* Para que me marque en el nav cuando estoy en cada página */
+nav a.active {
+  background: linear-gradient(135deg, var(--verde), var(--verde-claro)); /* verde claro translúcido */
+  border-radius: 6px;
+  padding: 6px 12px;
+  transition: background-color 0.3s ease;
+}
+
+nav a.active:hover {
+  background-color: rgba(111, 207, 151, 0.4);
+}
+
+[v-cloak] { display: none; } /*para que no se aparezcan fragmentos de codigo en las pantallas*/
+
+.recomendacion a {
+  display: block;
+  margin-top: 5px;
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EatWise - Premium</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/premium.js"></script>
+
+  <style> 
+    body {
+      font-family: 'Poppins', sans-serif; /*Estilo especifico para la seccion html del plan premium*/
+    }
+
+    #silueta {
+      width: 200px;
+      margin: 20px auto;
+      display: block;
+      transition: filter 0.5s ease;
+    }
+
+    #consejo {
+      font-weight: bold;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    /* llamamos CONTENEDOR GENERAL */
+    main {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .premium-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      width: 90%;
+      max-width: 1200px;
+    }
+
+    /* dejamos una TARJETA con las MÉTRICAS  */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      padding: 25px;
+      color: #222;
+      flex: 1;
+      min-width: 480px;
+    }
+
+    /* consolidamos TARJETA PLAN DE COMIDAS  */
+    #planComidas {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      padding: 25px;
+      width: 550px;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    #planComidas h3 {
+      color: #2e7d32;
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    }
+
+    /* para los MACROS */
+    .macros {
+      color: #868282;
+      font-style: italic;
+      font-size: 0.9em;
+      margin-top: -4px;
+      margin-bottom: 14px;
+    }
+
+    /* Mostramos un LINK E IMAGEN RESTAURANTE*/
+    #planComidas a {
+      color: #00796b;
+      text-decoration: none;
+    }
+
+    #planComidas a:hover {
+      text-decoration: underline;
+    }
+
+    .rest-img {
+      width: 140px;
+      margin-top: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .rest-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Creamos un RESPONSIVE  */
+    @media (max-width: 992px) {
+      .premium-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #planComidas {
+        width: 100%;
+        margin-top: 25px;
+      }
+    }
+    
+    /* contenedor derecho con plan + logo uno debajo del otro */
+    .plan-con-logo {
+      display: flex;
+      flex-direction: column; /* apila plan y logo */
+      align-items: center;    /* centra horizontalmente */
+    }
+
+    /* el logo abajo del plan, centrado y más chico */
+    #logoVerde {
+      width: 350px;        /* tamaño medio */
+      height: auto;
+      margin-top: 20px;    /* espacio respecto al plan */
+      opacity: 0.9;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    #logoVerde:hover {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    hr {
+      border: none;
+      height: 3px;
+      border-radius: 10px;
+      background: linear-gradient(to right, #2E7D32, #8BC34A);
+      opacity: 0.7;
+      margin: 18px 0;
+    }
+
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="img/logo_blanco.png" class="logo-header">
+    <h1>EatWise</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="registro.html">Cambiar usuario</a>
+      <a href="app.html">App</a>
+      <a href="premium.html" class="active">Premium</a>
+      <a href="consejos.html">Sobre nosotros</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="premium-container">
+
+      <section class="card" id="metricasCard">
+        <h2>Métricas Corporales — Premium</h2>
+        <div id="datos"></div> <br>
+        <canvas id="chartComposicion"></canvas>
+        <img id="silueta" src="img/silueta_fit.png" alt="silueta corporal">
+        <div id="consejo"></div>
+      </section>
+
+      <!-- contenedor vertical para plan + logo -->
+      <div class="plan-con-logo">
+        <aside id="planComidas" class="card"></aside>
+        <img id="logoVerde" src="img/logo_verde.png" alt="EatWise logo verde">
+      </div>
+
+    </div>
+  </main>
+
+
+
+  <footer>© 2025 EatWise</footer>
+</body>
+</html>
